@@ -374,9 +374,12 @@
     <!-- Top Reading Progress Line -->
     <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-accent z-50 transition-all duration-150" style="width: 0%;"></div>
 
-    <!-- Audio Player (Bruno Mars - Marry You via jsDelivr CDN) -->
+    <!-- Audio Player (Bruno Mars - Marry You) -->
     <audio id="bgMusic" loop preload="auto">
-        <source src="https://cdn.jsdelivr.net/gh/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME@main/audio/Bruno%20Mars%20-%20Marry%20You.mp3" type="audio/mpeg">
+        <!-- Local path (for development) -->
+        <source src="audio/Bruno Mars - Marry You.mp3" type="audio/mpeg">
+        <!-- CDN path (uncomment after push to GitHub and replace USERNAME/REPO) -->
+        <!-- <source src="https://cdn.jsdelivr.net/gh/USERNAME/REPO@main/audio/Bruno%20Mars%20-%20Marry%20You.mp3" type="audio/mpeg"> -->
         Your browser does not support the audio element.
     </audio>
 
@@ -922,11 +925,33 @@
         }
 
         function playAudio() {
+            console.log('🎵 Attempting to play audio...');
+            console.log('Audio element:', bgMusic);
+            console.log('Audio src:', bgMusic.currentSrc);
+            
+            if (!bgMusic.src && !bgMusic.currentSrc) {
+                console.error('❌ No audio source loaded!');
+                showToast('Audio tidak dapat dimuat. Periksa file audio.');
+                return;
+            }
+            
             bgMusic.play().then(() => {
                 isPlaying = true;
                 eqVisualizer.classList.remove('paused');
+                console.log('✅ Audio playing successfully!');
             }).catch(err => {
-                console.log("Audio autoplay prevented:", err);
+                console.error("❌ Audio autoplay prevented:", err);
+                showToast('Klik tombol Sound untuk memutar musik 🎵');
+                
+                // Fallback: Show notification to user
+                setTimeout(() => {
+                    if (!isPlaying) {
+                        const soundBtn = document.getElementById('musicToggleBtn');
+                        if (soundBtn) {
+                            soundBtn.classList.add('animate-pulse');
+                        }
+                    }
+                }, 1000);
             });
         }
 
