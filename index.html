@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding Issue • Dilan Ramadhan & Milea Adnan Hussain</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDFBF7',
+                        cardBg: '#F4EFE6',
+                        charcoal: '#1A1A1A',
+                        accent: '#C5A059',
+                        accentDark: '#8A6D33',
+                        vintageRed: '#9E3B33',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        editorial: ['Cinzel', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons & Canvas Confetti -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Firebase SDK v9+ (Modular) -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, push, onValue, query, orderByChild, limitToLast } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCWrpFICeJM9RZyB9IV8fi8KTVlkT3rHaE",
+            authDomain: "megazineinvi.firebaseapp.com",
+            databaseURL: "https://megazineinvi-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "megazineinvi",
+            storageBucket: "megazineinvi.firebasestorage.app",
+            messagingSenderId: "271123289174",
+            appId: "1:271123289174:web:80820267e8120e736897f7"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Export untuk digunakan di script lain
+        window.firebaseDB = database;
+        window.firebaseRef = ref;
+        window.firebasePush = push;
+        window.firebaseOnValue = onValue;
+        window.firebaseQuery = query;
+        window.firebaseOrderByChild = orderByChild;
+        window.firebaseLimitToLast = limitToLast;
+
+        console.log('✅ Firebase initialized successfully!');
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F6F0;
+            color: #2B2625;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Prevent scrolling before invitation is opened */
+        body:not(.invitation-opened) {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        body.invitation-opened {
+            overflow-y: auto;
+            height: auto;
+        }
+
+        /* Ensure cover fits in one viewport */
+        #cover {
+            max-height: 100vh !important;
+            height: 100vh !important;
+        }
+
+        /* Responsive adjustments */
+        @media (max-height: 700px) {
+            #cover > div:nth-child(2) {
+                height: 54vh !important;
+            }
+        }
+
+        @media (max-height: 600px) {
+            #cover > div:nth-child(2) {
+                height: 50vh !important;
+            }
+            #cover {
+                padding: 0.75rem !important;
+            }
+        }
+
+        @media (max-height: 550px) {
+            #cover > div:nth-child(2) {
+                height: 46vh !important;
+            }
+        }
+
+        /* Hide cover when invitation is opened */
+        #cover {
+            transition: opacity 0.6s ease-out;
+            position: relative;
+            z-index: 100;
+        }
+
+        body.invitation-opened #cover {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease-out, visibility 0s 0.6s;
+            visibility: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+        }
+
+        body.invitation-opened #mainContent {
+            display: block !important;
+            animation: fadeInContent 0.8s ease-out 0.3s both;
+        }
+
+        /* Ensure mainContent starts from top when opened */
+        #mainContent {
+            position: relative;
+            min-height: 100vh;
+        }
+
+        @keyframes fadeInContent {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-editorial {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Glassmorphism elements */
+        .glass-card {
+            background: rgba(253, 251, 247, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .glass-dark {
+            background: rgba(26, 26, 26, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Editorial grain effect overlay */
+        .bg-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        /* Smooth reveal animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-visible {
+            opacity: 1 !important;
+            transform: translateY(0) translateX(0) scale(1) !important;
+        }
+
+        /* 3D Tilt Card effect */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Shine sweep effect */
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(
+                60deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.4) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(25deg);
+            transition: all 0.75s ease;
+        }
+
+        .shine-effect:hover::after {
+            left: 120%;
+        }
+
+        /* Audio Equalizer animation */
+        .eq-bar {
+            width: 2px;
+            background-color: #C5A059;
+            animation: eqPulse 1.2s ease-in-out infinite alternate;
+        }
+        .eq-bar:nth-child(1) { animation-delay: 0.1s; height: 12px; }
+        .eq-bar:nth-child(2) { animation-delay: 0.3s; height: 18px; }
+        .eq-bar:nth-child(3) { animation-delay: 0.2s; height: 8px; }
+        .eq-bar:nth-child(4) { animation-delay: 0.4s; height: 14px; }
+
+        @keyframes eqPulse {
+            0% { transform: scaleY(0.3); }
+            100% { transform: scaleY(1.1); }
+        }
+
+        .paused .eq-bar {
+            animation-play-state: paused;
+            transform: scaleY(0.3);
+        }
+
+        /* Gold Foil Shimmer */
+        .gold-shimmer {
+            background: linear-gradient(135deg, #8A6D33 0%, #C5A059 50%, #F5E6C8 75%, #C5A059 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Custom Toast notification */
+        #toast {
+            visibility: hidden;
+            min-width: 260px;
+            transform: translateX(-50%) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Tape Accent */
+        .tape-accent {
+            background: rgba(255, 255, 255, 0.65);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            backdrop-filter: blur(2px);
+        }
+
+        /* Gallery Carousel Animation */
+        .gallery-carousel-container {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        .gallery-carousel-track {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            animation: slideLeft 25s linear infinite;
+            will-change: transform;
+        }
+
+        .gallery-carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        .gallery-carousel-row {
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .gallery-carousel-item {
+            flex: 0 0 auto;
+            width: 150px;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .gallery-carousel-item:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        /* Different row sizes for variety */
+        .gallery-carousel-row:nth-child(odd) .gallery-carousel-item {
+            width: 140px;
+            height: 180px;
+        }
+
+        .gallery-carousel-row:nth-child(even) .gallery-carousel-item {
+            width: 170px;
+            height: 210px;
+        }
+
+        @keyframes slideLeft {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Pause animation on hover for better UX */
+        .gallery-carousel-container:hover .gallery-carousel-track {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-grain relative min-h-screen text-charcoal">
+
+    <!-- Interactive Ambient Canvas -->
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- Top Reading Progress Line -->
+    <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-accent z-50 transition-all duration-150" style="width: 0%;"></div>
+
+    <!-- Audio Player (Romantic BGM) -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-wedding-piano-112191.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Navigation & Sound Dock -->
+    <div id="floatingNav" class="fixed top-4 right-4 z-50 flex items-center space-x-2 transition-all duration-500 opacity-0 pointer-events-none">
+        <button id="musicToggleBtn" onclick="toggleMusic()" class="px-3.5 py-2 rounded-full glass-dark text-cream shadow-xl flex items-center space-x-2 border border-accent/40 hover:bg-accent transition transform hover:scale-105 active:scale-95 cursor-pointer" title="Toggle Sound">
+            <div id="eqVisualizer" class="flex items-center space-x-0.5 h-4 paused">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+            <span id="musicLabel" class="text-[10px] font-editorial uppercase tracking-widest text-accent font-bold">Sound</span>
+        </button>
+    </div>
+
+    <!-- MAIN CONTAINER (Mobile-First Layout with Responsive Center Frame) -->
+    <div class="max-w-md mx-auto min-h-screen bg-cream shadow-2xl relative border-x border-accent/20 z-10">
+
+        <!-- ==========================================
+             SECTION 1: HERO MAGAZINE COVER (COVER 1)
+             ========================================== -->
+        <section id="cover" class="relative h-screen flex flex-col p-4 overflow-hidden border-b border-accent/30" style="max-height: 100vh;">
+            <!-- Top Issue Banner -->
+            <div class="text-center border-b border-charcoal/20 pb-1.5 mb-2">
+                <h1 class="font-editorial text-sm tracking-[0.2em] uppercase font-bold text-charcoal">THE WEDDING OF</h1>
+                <p class="font-editorial text-[10px] tracking-[0.3em] uppercase text-accent font-semibold mt-1">Dilan Ramadhan & Milea Adnan Hussain</p>
+            </div>
+
+            <!-- Cover Image Frame with 3D Tilt -->
+            <div class="relative group tilt-card shine-effect rounded-sm mb-2" style="height: 58vh; min-height: 300px;">
+                <div class="w-full h-full rounded-sm overflow-hidden shadow-2xl relative border border-accent/30">
+                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=1000" 
+                         alt="Dilan & Milea" 
+                         class="w-full h-full object-cover object-center filter sepia-[12%] contrast-[105%] transition duration-700 group-hover:scale-105"
+                         onerror="this.src='https://placehold.co/600x800/E8E2D5/2B2625?text=Dilan+%26+Milea'">
+                    
+                    <!-- Gradient Overlay for Editorial Typography -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/25 to-transparent flex flex-col justify-end p-5 text-cream">
+                        <span class="font-editorial text-[10px] tracking-widest text-accent uppercase font-bold">A 90s Romance Story</span>
+                        <h2 class="font-serif-title text-3xl font-normal leading-none mt-1">
+                            <span class="gold-shimmer font-bold">Dilan</span> <br>
+                            <span class="italic font-light text-cream/90 text-2xl font-serif">& Milea</span>
+                        </h2>
+                        <p class="text-[10px] font-light tracking-wider uppercase mt-1 text-cream/90">Sabtu • 12 September 2027 • Bandung</p>
+                    </div>
+                </div>
+                
+                <!-- Editorial Tag Overlay -->
+                <div class="absolute top-2 left-2 bg-charcoal text-cream text-[8px] font-editorial uppercase tracking-widest px-2.5 py-1 shadow-lg border border-accent/30 z-10">
+                    EXCLUSIVE ISSUE
+                </div>
+            </div>
+
+            <!-- Dynamic Guest Invitation Card -->
+            <div class="glass-card p-4 rounded-sm border border-accent/30 text-center shadow-lg">
+                <span class="text-[9px] font-editorial tracking-widest text-accent uppercase block">Kepada Yth. Bapak/Ibu/Saudara/i</span>
+                <h3 id="guestNameDisplay" class="font-serif-title text-lg font-bold text-charcoal border-b border-accent/30 pb-1.5 inline-block mt-1">
+                    Tamu Kehormatan
+                </h3>
+                <p class="text-[10px] text-charcoal/70 italic mt-1.5 leading-snug">Dengan penuh rasa bahagia, kami mengundang Anda untuk mengarungi momen indah ini bersama kami.</p>
+                
+                <!-- Open Invitation CTA Button -->
+                <button onclick="openInvitation()" class="mt-3 w-full py-3 bg-charcoal text-cream text-xs font-editorial uppercase tracking-[0.2em] rounded hover:bg-accent transition-all duration-300 shadow-md flex items-center justify-center space-x-2 group cursor-pointer active:scale-95">
+                    <span>Buka Undangan</span>
+                    <i class="fas fa-envelope-open text-xs transition-transform group-hover:translate-x-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- MAIN INVITATION CONTENT (Hidden until opened) -->
+        <div id="mainContent" class="space-y-16 py-12 hidden">
+
+            <!-- ==========================================
+                 SECTION 6: RSVP & DIGITAL GIFT
+                 ========================================== -->
+            <section id="cover2" class="px-6 reveal-scale">
+                <div class="bg-charcoal text-cream rounded-sm p-6 text-center relative overflow-hidden shadow-2xl border border-accent/40 shine-effect">
+                    <div class="border border-cream/20 p-6 rounded-sm relative z-10">
+                        <span class="font-editorial text-[10px] tracking-[0.3em] text-accent uppercase block mb-1">Issue Cover II • Save The Date</span>
+                        <h2 class="font-serif-title text-2xl font-normal text-cream mb-2">Hitung Mundur Acara</h2>
+                        <div class="w-12 h-[1px] bg-accent mx-auto mb-6"></div>
+
+                        <!-- Secondary Prewedding Portrait -->
+                        <div class="aspect-[16/9] rounded overflow-hidden mb-6 border border-cream/20 shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800" 
+                                 alt="Save The Date Portrait" 
+                                 class="w-full h-full object-cover filter contrast-[105%]">
+                        </div>
+                        
+                        <!-- Event Date Card -->
+                        <div class="my-4 py-3 border-y border-cream/20 space-y-1">
+                            <p class="font-editorial text-xs tracking-widest text-accent uppercase">Sabtu, 12 September 2027</p>
+                            <p class="text-xs text-cream/80">The Glass House • Dago, Bandung</p>
+                        </div>
+
+                        <!-- Animated Countdown Timer Grid -->
+                        <div class="grid grid-cols-4 gap-2 text-center my-6">
+                            <div class="glass-dark p-2 rounded border border-cream/20">
+                                <span id="cdDays" class="font-serif-title text-2xl font-bold text-accent block">00</span>
+                                <span class="text-[9px] font-editorial uppercase text-cream/70 tracking-wider">Hari</span>
+                            </div>
+                            <div class="glass-dark p-2 rounded border border-cream/20">
+                                <span id="cdHours" class="font-serif-title text-2xl font-bold text-accent block">00</span>
+                                <span class="text-[9px] font-editorial uppercase text-cream/70 tracking-wider">Jam</span>
+                            </div>
+                            <div class="glass-dark p-2 rounded border border-cream/20">
+                                <span id="cdMinutes" class="font-serif-title text-2xl font-bold text-accent block">00</span>
+                                <span class="text-[9px] font-editorial uppercase text-cream/70 tracking-wider">Menit</span>
+                            </div>
+                            <div class="glass-dark p-2 rounded border border-cream/20">
+                                <span id="cdSeconds" class="font-serif-title text-2xl font-bold text-accent block">00</span>
+                                <span class="text-[9px] font-editorial uppercase text-cream/70 tracking-wider">Detik</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Save The Date Action -->
+                        <button onclick="saveTheDateAction()" class="w-full py-3 bg-accent text-cream text-xs font-editorial uppercase tracking-[0.2em] rounded hover:bg-cream hover:text-charcoal transition-all duration-300 shadow-lg flex items-center justify-center space-x-2 active:scale-95 cursor-pointer">
+                            <i class="far fa-calendar-plus"></i>
+                            <span>Save The Date</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 SECTION 3: MEMPELAI PRIA & WANITA (MAGAZINE SPREAD)
+                 ========================================== -->
+            <section class="px-6 space-y-14">
+                <!-- Section Title Header -->
+                <div class="text-center reveal-up">
+                    <span class="font-editorial text-[10px] tracking-[0.3em] text-accent uppercase font-bold block mb-1">Editorial Spread • Couple Profiles</span>
+                    <h2 class="font-serif-title text-3xl text-charcoal font-semibold">Mempelai Pria & Wanita</h2>
+                    <div class="w-16 h-[1.5px] bg-accent mx-auto mt-2"></div>
+                </div>
+
+                <!-- GROOM CARD (DILAN RAMADHAN) -->
+                <div class="bg-cardBg rounded-sm p-6 border border-accent/30 relative reveal-left tilt-card shine-effect shadow-xl">
+                    <!-- Vintage Polaroid Tape Accent -->
+                    <div class="tape-accent absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-6 transform -rotate-2 z-20"></div>
+
+                    <div class="flex items-center justify-between border-b border-accent/20 pb-3 mb-5">
+                        <span class="font-editorial text-[10px] tracking-widest text-accent uppercase font-bold">The Groom • Issue 01</span>
+                        <span class="bg-charcoal text-cream text-[9px] font-editorial px-2.5 py-0.5 rounded tracking-widest uppercase font-bold">Panglima Tempur</span>
+                    </div>
+
+                    <div class="aspect-[4/5] rounded-sm overflow-hidden mb-5 border-2 border-cream shadow-md relative group">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=800" 
+                             alt="Dilan Ramadhan" 
+                             class="w-full h-full object-cover filter contrast-[105%] group-hover:scale-105 transition duration-500"
+                             onerror="this.src='https://placehold.co/400x500/E8E2D5/2B2625?text=Dilan+Ramadhan'">
+                    </div>
+
+                    <div class="text-center space-y-2">
+                        <h3 class="font-serif-title text-2xl text-charcoal font-bold">Dilan Ramadhan</h3>
+                        
+                        <div class="inline-block px-3 py-1 bg-cream/80 border border-accent/30 rounded text-[11px] text-accent font-editorial uppercase tracking-wider">
+                            Putra Dari Bpk. Ramadhan & Ibu Rike
+                        </div>
+
+                        <!-- Quote Card -->
+                        <div class="mt-4 p-4 bg-cream rounded border-l-2 border-accent text-left italic text-xs text-charcoal/80 leading-relaxed shadow-sm">
+                            <i class="fas fa-quote-left text-accent/40 mr-1 text-sm"></i>
+                            "Rindu itu berat, kamu takkan kuat. Biar aku saja yang menanggungnya bersamamu hingga akhir waktu."
+                        </div>
+                        
+                        <div class="pt-2">
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 text-xs text-accent hover:text-charcoal border border-accent/30 px-4 py-1.5 rounded-full bg-cream hover:bg-accent hover:text-cream transition shadow-sm font-medium">
+                                <i class="fab fa-instagram"></i>
+                                <span>@dilan_bandung</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Decorative Divider -->
+                <div class="flex items-center justify-center space-x-4 reveal-scale">
+                    <div class="w-16 h-[1px] bg-accent/40"></div>
+                    <span class="font-serif italic text-accent text-3xl">&</span>
+                    <div class="w-16 h-[1px] bg-accent/40"></div>
+                </div>
+
+                <!-- BRIDE CARD (MILEA ADNAN HUSSAIN) -->
+                <div class="bg-cardBg rounded-sm p-6 border border-accent/30 relative reveal-right tilt-card shine-effect shadow-xl">
+                    <!-- Vintage Polaroid Tape Accent -->
+                    <div class="tape-accent absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-6 transform rotate-2 z-20"></div>
+
+                    <div class="flex items-center justify-between border-b border-accent/20 pb-3 mb-5">
+                        <span class="font-editorial text-[10px] tracking-widest text-accent uppercase font-bold">The Bride • Issue 01</span>
+                        <span class="bg-accent text-cream text-[9px] font-editorial px-2.5 py-0.5 rounded tracking-widest uppercase font-bold">Bidadari SMA 3</span>
+                    </div>
+
+                    <div class="aspect-[4/5] rounded-sm overflow-hidden mb-5 border-2 border-cream shadow-md relative group">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=800" 
+                             alt="Milea Adnan Hussain" 
+                             class="w-full h-full object-cover filter contrast-[105%] group-hover:scale-105 transition duration-500"
+                             onerror="this.src='https://placehold.co/400x500/E8E2D5/2B2625?text=Milea+Adnan'">
+                    </div>
+
+                    <div class="text-center space-y-2">
+                        <h3 class="font-serif-title text-2xl text-charcoal font-bold">Milea Adnan Hussain</h3>
+                        
+                        <div class="inline-block px-3 py-1 bg-cream/80 border border-accent/30 rounded text-[11px] text-accent font-editorial uppercase tracking-wider">
+                            Putri Dari Bpk. Adnan Hussain & Ibu Asmara
+                        </div>
+
+                        <!-- Quote Card -->
+                        <div class="mt-4 p-4 bg-cream rounded border-l-2 border-accent text-left italic text-xs text-charcoal/80 leading-relaxed shadow-sm">
+                            <i class="fas fa-quote-left text-accent/40 mr-1 text-sm"></i>
+                            "Tujuan hidupku adalah untuk selalu menyebarkan kebahagiaan dan mendampingimu di setiap hela napas."
+                        </div>
+                        
+                        <div class="pt-2">
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 text-xs text-accent hover:text-charcoal border border-accent/30 px-4 py-1.5 rounded-full bg-cream hover:bg-accent hover:text-cream transition shadow-sm font-medium">
+                                <i class="fab fa-instagram"></i>
+                                <span>@milea_adnan</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 SECTION 5: EVENT VENUE & DETAILS
+                 ========================================== -->
+            <section class="px-6 reveal-scale">
+                <div class="bg-cardBg p-6 rounded-sm border border-accent/30 text-center shadow-md">
+                    <span class="font-editorial text-[10px] tracking-[0.2em] text-accent uppercase font-bold block mb-1">Celebration Venue</span>
+                    <h2 class="font-serif-title text-2xl text-charcoal mb-4">Lokasi Acara</h2>
+                    <div class="w-12 h-[1px] bg-accent mx-auto mb-6"></div>
+
+                    <div class="space-y-6 text-left">
+                        <div class="bg-cream p-4 rounded border border-accent/20">
+                            <span class="text-[10px] font-editorial uppercase tracking-widest text-accent font-bold block mb-1">AKAD NIKAH</span>
+                            <h4 class="font-serif-title text-lg text-charcoal font-bold">09:00 - 10:30 WIB</h4>
+                            <p class="text-xs text-charcoal/80 mt-1">The Glass House Pavilion • Dago, Bandung</p>
+                        </div>
+
+                        <div class="bg-cream p-4 rounded border border-accent/20">
+                            <span class="text-[10px] font-editorial uppercase tracking-widest text-accent font-bold block mb-1">RESEPSI PERNIKAHAN</span>
+                            <h4 class="font-serif-title text-lg text-charcoal font-bold">11:00 - 15:00 WIB</h4>
+                            <p class="text-xs text-charcoal/80 mt-1">The Glass House Garden • Dago, Bandung</p>
+                        </div>
+                    </div>
+
+                    <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-3 bg-charcoal text-cream text-xs font-editorial uppercase tracking-[0.2em] rounded hover:bg-accent transition duration-300 shadow flex items-center justify-center space-x-2">
+                        <i class="fas fa-map-marked-alt text-accent"></i>
+                        <span>Buka Google Maps</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 SECTION 4: LOVE STORY TIMELINE
+                 ========================================== -->
+            <section class="px-6">
+                <div class="text-center mb-8 reveal-up">
+                    <span class="font-editorial text-[10px] tracking-[0.2em] text-accent uppercase font-bold block mb-1">Love Milestone</span>
+                    <h2 class="font-serif-title text-2xl text-charcoal">Garis Waktu Perjalanan Cinta</h2>
+                    <div class="w-12 h-[1px] bg-accent mx-auto mt-2"></div>
+                </div>
+
+                <!-- Animated Timeline Cards -->
+                <div class="relative border-l-2 border-accent/40 ml-4 space-y-8 pl-6">
+                    <!-- Chapter 1 -->
+                    <div class="relative group reveal-left">
+                        <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-accent border-2 border-cream group-hover:scale-125 transition"></div>
+                        <span class="font-editorial text-[10px] tracking-widest text-accent uppercase block font-bold">CHAPTER 01 • BANDUNG, 1990</span>
+                        <h3 class="font-serif-title text-lg text-charcoal font-bold mt-1">Awal Berjumpa di SMA</h3>
+                        <p class="text-xs text-charcoal/80 leading-relaxed mt-2 bg-cardBg p-3.5 rounded border border-accent/20 shadow-sm">
+                            Pertemuan unik di atas motor Honda CB 100 dengan ramalan-ramalan manis yang meluluhkan hati.
+                        </p>
+                    </div>
+
+                    <!-- Chapter 2 -->
+                    <div class="relative group reveal-right">
+                        <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-accent border-2 border-cream group-hover:scale-125 transition"></div>
+                        <span class="font-editorial text-[10px] tracking-widest text-accent uppercase block font-bold">CHAPTER 02 • JAKARTA, 1995</span>
+                        <h3 class="font-serif-title text-lg text-charcoal font-bold mt-1">Ikatan Komitmen</h3>
+                        <p class="text-xs text-charcoal/80 leading-relaxed mt-2 bg-cardBg p-3.5 rounded border border-accent/20 shadow-sm">
+                            Perjalanan panjang yang teruji waktu dan jarak, mengokohkan keyakinan untuk melangkah bersama.
+                        </p>
+                    </div>
+
+                    <!-- Chapter 3 -->
+                    <div class="relative group reveal-left">
+                        <div class="absolute -left-[31px] top-0 w-4 h-4 rounded-full bg-accent border-2 border-cream group-hover:scale-125 transition"></div>
+                        <span class="font-editorial text-[10px] tracking-widest text-accent uppercase block font-bold">CHAPTER 03 • BANDUNG, 2027</span>
+                        <h3 class="font-serif-title text-lg text-charcoal font-bold mt-1">Menuju Pelaminan</h3>
+                        <p class="text-xs text-charcoal/80 leading-relaxed mt-2 bg-cardBg p-3.5 rounded border border-accent/20 shadow-sm">
+                            Menyatukan dua jiwa dalam ikatan suci pernikahan di hadapan keluarga dan sahabat tercinta.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 SECTION 5.5: PHOTO GALLERY (10 PHOTOS WITH CAROUSEL ANIMATION)
+                 ========================================== -->
+            <section class="px-2 reveal-scale">
+                <div class="bg-cardBg p-6 rounded-sm border border-accent/30 shadow-md relative overflow-hidden">
+                    <div class="text-center mb-6">
+                        <span class="font-editorial text-[10px] tracking-[0.2em] text-accent uppercase font-bold block mb-1">Editorial Portfolio • 10 Moments</span>
+                        <h2 class="font-serif-title text-2xl text-charcoal">Galeri Foto</h2>
+                        <div class="w-12 h-[1px] bg-accent mx-auto mt-2"></div>
+                        <p class="text-[10px] text-charcoal/60 mt-2 italic">Hover untuk berhenti • Klik foto untuk memperbesar</p>
+                    </div>
+
+                    <!-- Animated Carousel Gallery -->
+                    <div class="gallery-carousel-container">
+                        <div class="gallery-carousel-track" id="galleryCarousel">
+                            <!-- Photos will be generated dynamically by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 SECTION 6: LOVE STORY TIMELINE
+                 ========================================== -->
+            <section class="px-6 space-y-12">
+                
+                <!-- RSVP FORM CARD -->
+                <div class="bg-cardBg p-6 rounded-sm border border-accent/30 shadow-md reveal-scale">
+                    <div class="text-center mb-6">
+                        <span class="font-editorial text-[10px] tracking-[0.2em] text-accent uppercase font-bold block mb-1">Confirmation</span>
+                        <h2 class="font-serif-title text-2xl text-charcoal">RSVP Kehadiran</h2>
+                        <p class="text-xs text-charcoal/70 mt-1">Mohon konfirmasi sebelum 1 September 2027</p>
+                    </div>
+
+                    <form id="rsvpForm" onsubmit="handleRSVPSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-[11px] font-editorial uppercase tracking-wider text-charcoal mb-1">Nama Lengkap</label>
+                            <input type="text" id="rsvpName" required placeholder="Masukkan nama Anda" 
+                                   class="w-full px-3.5 py-2.5 bg-cream border border-accent/30 rounded text-xs text-charcoal focus:outline-none focus:border-accent transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-editorial uppercase tracking-wider text-charcoal mb-1">Konfirmasi Kehadiran</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="selectStatus('Hadir', this)" class="rsvp-status-btn py-2 px-2 border border-accent/30 bg-accent text-cream rounded text-[11px] font-semibold text-center transition cursor-pointer">Hadir</button>
+                                <button type="button" onclick="selectStatus('Belum Pasti', this)" class="rsvp-status-btn py-2 px-2 border border-accent/30 bg-cream text-charcoal rounded text-[11px] font-semibold text-center transition cursor-pointer">Belum Pasti</button>
+                                <button type="button" onclick="selectStatus('Tidak Hadir', this)" class="rsvp-status-btn py-2 px-2 border border-accent/30 bg-cream text-charcoal rounded text-[11px] font-semibold text-center transition cursor-pointer">Tidak Hadir</button>
+                            </div>
+                            <input type="hidden" id="rsvpStatus" value="Hadir">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-editorial uppercase tracking-wider text-charcoal mb-1">Jumlah Tamu</label>
+                            <div class="flex items-center justify-between bg-cream border border-accent/30 rounded p-2">
+                                <button type="button" onclick="adjustGuest(-1)" class="w-8 h-8 rounded bg-cardBg text-charcoal font-bold flex items-center justify-center hover:bg-accent hover:text-cream transition cursor-pointer">-</button>
+                                <span id="guestCountDisplay" class="font-serif-title text-sm font-bold text-charcoal">1 Tamu</span>
+                                <button type="button" onclick="adjustGuest(1)" class="w-8 h-8 rounded bg-cardBg text-charcoal font-bold flex items-center justify-center hover:bg-accent hover:text-cream transition cursor-pointer">+</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-editorial uppercase tracking-wider text-charcoal mb-1">Ucapan & Doa Restu</label>
+                            <textarea id="rsvpMessage" rows="3" required placeholder="Tuliskan ucapan hangat untuk Dilan & Milea..." 
+                                      class="w-full px-3.5 py-2.5 bg-cream border border-accent/30 rounded text-xs text-charcoal focus:outline-none focus:border-accent transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 bg-charcoal text-cream text-xs font-editorial uppercase tracking-[0.2em] rounded hover:bg-accent transition duration-300 shadow-md active:scale-95 cursor-pointer">
+                            Kirim RSVP & Ucapan
+                        </button>
+                    </form>
+
+                    <!-- Realtime Dynamic Guestbook Feed -->
+                    <div class="mt-8 border-t border-accent/30 pt-6">
+                        <h4 class="font-serif-title text-base text-charcoal mb-4 text-center">Buku Tamu & Ucapan Selamat</h4>
+                        <div id="guestbookFeed" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                            <!-- Data akan dimuat dari Firebase secara realtime -->
+                            <div class="text-center py-8">
+                                <div class="animate-pulse">
+                                    <i class="fas fa-spinner fa-spin text-accent text-2xl"></i>
+                                    <p class="text-xs text-charcoal/60 mt-2">Memuat ucapan...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIGITAL GIFT CARD -->
+                <div class="bg-cardBg p-6 rounded-sm border border-accent/30 text-center shadow-md reveal-scale">
+                    <span class="font-editorial text-[10px] tracking-[0.2em] text-accent uppercase font-bold block mb-1">Wedding Gift</span>
+                    <h2 class="font-serif-title text-2xl text-charcoal">Hadiah Digital</h2>
+                    <p class="text-xs text-charcoal/70 mt-1 mb-6">Doa restu Anda adalah karunia terbaik bagi kami.</p>
+
+                    <div class="space-y-4">
+                        <!-- BCA Card -->
+                        <div class="bg-cream p-4 rounded border border-accent/30 text-left relative shine-effect">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-bold text-sm tracking-wider text-charcoal">BANK BCA</span>
+                                <i class="fas fa-credit-card text-accent"></i>
+                            </div>
+                            <p class="font-mono text-base font-bold tracking-wider text-charcoal" id="bcaAcc">7890 1234 56</p>
+                            <p class="text-[11px] text-charcoal/70">a.n Dilan Ramadhan</p>
+                            <button onclick="copyToClipboard('7890123456', 'BCA')" class="mt-3 text-[10px] font-editorial uppercase tracking-wider text-accent hover:text-charcoal flex items-center space-x-1.5 font-bold cursor-pointer">
+                                <i class="far fa-copy"></i>
+                                <span>Salin Rekening BCA</span>
+                            </button>
+                        </div>
+
+                        <!-- Mandiri Card -->
+                        <div class="bg-cream p-4 rounded border border-accent/30 text-left relative shine-effect">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-bold text-sm tracking-wider text-charcoal">BANK MANDIRI</span>
+                                <i class="fas fa-credit-card text-accent"></i>
+                            </div>
+                            <p class="font-mono text-base font-bold tracking-wider text-charcoal" id="mandiriAcc">6543 2109 87</p>
+                            <p class="text-[11px] text-charcoal/70">a.n Milea Adnan Hussain</p>
+                            <button onclick="copyToClipboard('6543210987', 'Mandiri')" class="mt-3 text-[10px] font-editorial uppercase tracking-wider text-accent hover:text-charcoal flex items-center space-x-1.5 font-bold cursor-pointer">
+                                <i class="far fa-copy"></i>
+                                <span>Salin Rekening Mandiri</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ==========================================
+                 SECTION 7: PROMOTIONAL FOOTER
+                 ========================================== -->
+            <footer class="mt-16 bg-charcoal text-cream pt-10 pb-8 px-6 text-center border-t border-accent/40 relative z-20">
+                <h3 class="font-serif-title text-2xl mb-2 text-cream">Dilan & Milea</h3>
+                <p class="text-xs text-cream/70 italic mb-6">Terima kasih atas doa restu & kehadiran Anda.</p>
+                <div class="w-16 h-[1px] bg-accent/40 mx-auto mb-8"></div>
+
+                <!-- PROMOTIONAL VENDOR BOX -->
+                <div class="glass-dark rounded border border-accent/40 p-5 max-w-xs mx-auto text-center space-y-3 shadow-2xl">
+                    <p class="font-editorial text-[10px] tracking-[0.2em] text-accent uppercase font-bold">Digital Invitation Created by ZalsaInvitation</p>
+                    <p class="text-xs text-cream/90 leading-relaxed font-light">
+                        Ingin undangan digital interaktif & kekinian seperti ini untuk momen bahagia Anda?
+                    </p>
+
+                    <a href="https://wa.me/6282144006756?text=Halo%20ZalsaInvitation,%20saya%20tertarik%20membuat%20undangan%20digital" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center space-x-2 w-full py-3 bg-accent text-cream text-[11px] font-editorial uppercase tracking-widest rounded hover:bg-cream hover:text-charcoal transition duration-300 shadow-lg font-bold">
+                        <i class="fab fa-whatsapp text-sm"></i>
+                        <span>Pesan via WhatsApp</span>
+                    </a>
+                </div>
+    <!-- LIGHTBOX MODAL (ANIMATED FOR 10 PHOTOS) -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 bg-charcoal/95 backdrop-blur-md hidden flex flex-col items-center justify-center p-4 transition-all duration-300 opacity-0 scale-95">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-cream hover:text-accent text-2xl transition cursor-pointer z-50">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <!-- Navigation Buttons -->
+        <button onclick="navigateLightbox(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-dark text-cream hover:text-accent border border-accent/30 flex items-center justify-center transition cursor-pointer z-50">
+            <i class="fas fa-chevron-left text-sm"></i>
+        </button>
+        <button onclick="navigateLightbox(1)" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-dark text-cream hover:text-accent border border-accent/30 flex items-center justify-center transition cursor-pointer z-50">
+            <i class="fas fa-chevron-right text-sm"></i>
+        </button>
+
+        <div class="relative max-w-lg w-full text-center">
+            <img id="lightboxImg" src="" alt="Enlarged gallery view" class="w-full h-auto max-h-[70vh] object-contain rounded border border-accent/40 shadow-2xl transition-all duration-300">
+            <div class="mt-3 space-y-1">
+                <p id="lightboxCategory" class="text-[10px] font-editorial uppercase tracking-[0.2em] text-accent font-bold"></p>
+                <p id="lightboxCaption" class="text-cream/90 font-serif italic text-sm"></p>
+                <p id="lightboxCounter" class="text-[10px] font-editorial text-cream/50 tracking-widest pt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT ANIMATIONS & LOGIC -->
+    <script>
+        // Audio & State Variables
+        let isPlaying = false;
+        let guestCount = 1;
+        const bgMusic = document.getElementById('bgMusic');
+        const eqVisualizer = document.getElementById('eqVisualizer');
+        const floatingNav = document.getElementById('floatingNav');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Guest Name Query Param
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestParam = urlParams.get('to') || urlParams.get('tamu') || urlParams.get('guest');
+            if (guestParam) {
+                document.getElementById('guestNameDisplay').textContent = decodeURIComponent(guestParam);
+            }
+
+            // Init Canvas Sparkles
+            initAmbientCanvas();
+
+            // Init Countdown Timer
+            startCountdown();
+
+            // Init Intersection Observer Scroll Reveal
+            initScrollObserver();
+
+            // Init Scroll Reading Progress Bar
+            window.addEventListener('scroll', updateScrollProgress);
+
+            // Init 3D Tilt Cards
+            init3DTilt();
+
+            // Init Gallery Carousel
+            initGalleryCarousel();
+
+            // Load RSVP from Firebase (Realtime)
+            setTimeout(() => {
+                loadRSVPFromFirebase();
+            }, 1000); // Delay 1 detik untuk memastikan Firebase sudah siap
+        });
+
+        // Open Invitation
+        function openInvitation() {
+            // Scroll to top first
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            
+            // Add class to body to trigger cover fade out
+            document.body.classList.add('invitation-opened');
+            
+            // Show main content and floating nav
+            setTimeout(() => {
+                const mainContent = document.getElementById('mainContent');
+                mainContent.classList.remove('hidden');
+                floatingNav.classList.remove('opacity-0', 'pointer-events-none');
+            }, 200);
+            
+            // Play music automatically
+            playAudio();
+            
+            // Prevent scrolling back to cover
+            setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }, 700);
+        }
+
+        // Toggle Audio BGM
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                isPlaying = false;
+                eqVisualizer.classList.add('paused');
+            } else {
+                playAudio();
+            }
+        }
+
+        function playAudio() {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                eqVisualizer.classList.remove('paused');
+            }).catch(err => {
+                console.log("Audio autoplay prevented:", err);
+            });
+        }
+
+        // Countdown Timer Logic (Target: Sept 12, 2027)
+        function startCountdown() {
+            const eventDate = new Date("September 12, 2027 09:00:00").getTime();
+
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = eventDate - now;
+
+                if (distance < 0) return;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("cdDays").innerText = days < 10 ? '0' + days : days;
+                document.getElementById("cdHours").innerText = hours < 10 ? '0' + hours : hours;
+                document.getElementById("cdMinutes").innerText = minutes < 10 ? '0' + minutes : minutes;
+                document.getElementById("cdSeconds").innerText = seconds < 10 ? '0' + seconds : seconds;
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        // RSVP Status Selector
+        function selectStatus(status, btnElem) {
+            document.getElementById('rsvpStatus').value = status;
+            document.querySelectorAll('.rsvp-status-btn').forEach(b => {
+                b.className = 'rsvp-status-btn py-2 px-2 border border-accent/30 bg-cream text-charcoal rounded text-[11px] font-semibold text-center transition cursor-pointer';
+            });
+            btnElem.className = 'rsvp-status-btn py-2 px-2 border border-accent/30 bg-accent text-cream rounded text-[11px] font-semibold text-center transition cursor-pointer';
+        }
+
+        // RSVP Guest Counter
+        function adjustGuest(delta) {
+            guestCount = Math.max(1, Math.min(5, guestCount + delta));
+            document.getElementById('guestCountDisplay').textContent = `${guestCount} Tamu`;
+        }
+
+        // Handle RSVP Form Submission with Firebase
+        function handleRSVPSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('rsvpName').value.trim();
+            const status = document.getElementById('rsvpStatus').value;
+            const message = document.getElementById('rsvpMessage').value.trim();
+
+            if (!name || !message) {
+                showToast("Mohon lengkapi semua field!");
+                return;
+            }
+
+            // Save to Firebase Realtime Database
+            const rsvpData = {
+                name: name,
+                status: status,
+                guestCount: guestCount,
+                message: message,
+                timestamp: Date.now(),
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                const rsvpRef = window.firebaseRef(window.firebaseDB, 'rsvp');
+                window.firebasePush(rsvpRef, rsvpData).then(() => {
+                    // Trigger Heart Confetti Explosion
+                    confetti({
+                        particleCount: 75,
+                        spread: 80,
+                        origin: { y: 0.7 }
+                    });
+
+                    // Reset form
+                    document.getElementById('rsvpForm').reset();
+                    guestCount = 1;
+                    document.getElementById('guestCountDisplay').textContent = "1 Tamu";
+                    
+                    // Reset status button
+                    document.querySelectorAll('.rsvp-status-btn').forEach(btn => {
+                        btn.className = 'rsvp-status-btn py-2 px-2 border border-accent/30 bg-cream text-charcoal rounded text-[11px] font-semibold text-center transition cursor-pointer';
+                    });
+                    document.querySelectorAll('.rsvp-status-btn')[0].className = 'rsvp-status-btn py-2 px-2 border border-accent/30 bg-accent text-cream rounded text-[11px] font-semibold text-center transition cursor-pointer';
+                    
+                    showToast("RSVP & Ucapan Berhasil Terkirim! 🎉");
+                }).catch((error) => {
+                    console.error("Error saving RSVP:", error);
+                    showToast("Gagal mengirim RSVP. Coba lagi.");
+                });
+            } catch (error) {
+                console.error("Firebase error:", error);
+                showToast("Pastikan Firebase sudah dikonfigurasi!");
+            }
+        }
+
+        // Load RSVP from Firebase Realtime
+        function loadRSVPFromFirebase() {
+            try {
+                const rsvpRef = window.firebaseRef(window.firebaseDB, 'rsvp');
+                const rsvpQuery = window.firebaseQuery(rsvpRef, window.firebaseOrderByChild('timestamp'), window.firebaseLimitToLast(10));
+                
+                window.firebaseOnValue(rsvpQuery, (snapshot) => {
+                    const feed = document.getElementById('guestbookFeed');
+                    if (!feed) return;
+                    
+                    // Clear existing entries
+                    feed.innerHTML = '';
+                    
+                    const rsvpList = [];
+                    snapshot.forEach((childSnapshot) => {
+                        rsvpList.push(childSnapshot.val());
+                    });
+                    
+                    // Reverse to show newest first
+                    rsvpList.reverse().forEach((data) => {
+                        const newCard = document.createElement('div');
+                        newCard.className = "bg-cream p-3 rounded border border-accent/20 text-xs reveal-scale reveal-visible";
+                        
+                        newCard.innerHTML = `
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold text-charcoal">${escapeHtml(data.name)}</span>
+                                <span class="text-[9px] text-accent bg-accent/10 px-2 py-0.5 rounded font-semibold">${data.status} (${data.guestCount} Tamu)</span>
+                            </div>
+                            <p class="text-charcoal/80 italic">"${escapeHtml(data.message)}"</p>
+                        `;
+                        
+                        feed.appendChild(newCard);
+                    });
+                    
+                    // If no entries, show placeholder
+                    if (rsvpList.length === 0) {
+                        feed.innerHTML = '<p class="text-center text-charcoal/50 text-xs italic py-4">Belum ada ucapan. Jadilah yang pertama! 💌</p>';
+                    }
+                });
+            } catch (error) {
+                console.error("Error loading RSVP:", error);
+                // Show sample data if Firebase not configured
+                const feed = document.getElementById('guestbookFeed');
+                if (feed && feed.children.length === 0) {
+                    feed.innerHTML = `
+                        <div class="bg-cream p-3 rounded border border-accent/20 text-xs reveal-scale reveal-visible">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-bold text-charcoal">Sample Guest</span>
+                                <span class="text-[9px] text-accent bg-accent/10 px-2 py-0.5 rounded font-semibold">Hadir (2 Tamu)</span>
+                            </div>
+                            <p class="text-charcoal/80 italic">"Selamat untuk Dilan & Milea! ❤️"</p>
+                            <p class="text-[8px] text-accent/60 mt-1 italic">⚠️ Konfigurasi Firebase untuk melihat data realtime</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Save The Date Action
+        function saveTheDateAction() {
+            confetti({
+                particleCount: 100,
+                spread: 100,
+                origin: { y: 0.6 }
+            });
+
+            const title = encodeURIComponent("Pernikahan Dilan Ramadhan & Milea Adnan");
+            const details = encodeURIComponent("Akad & Resepsi Pernikahan Dilan & Milea di Bandung.");
+            const location = encodeURIComponent("The Glass House, Dago, Bandung");
+            const startDate = "20270912T020000Z"; 
+            const endDate = "20270912T080000Z";
+
+            const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startDate}/${endDate}&details=${details}&location=${location}`;
+            window.open(calendarUrl, '_blank');
+        }
+
+        // Copy Clipboard Helper
+        function copyToClipboard(text, label) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            showToast(`Rekening ${label} (${text}) Disalin!`);
+        }
+
+        // Gallery Data (10 Photos) & Smooth Animations
+        const galleryData = [
+            { src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=1200', caption: 'Romantic Prewedding Portrait', category: 'Prewedding' },
+            { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200', caption: 'Motor Classic Nostalgia 1990', category: 'Nostalgia 90s' },
+            { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=1200', caption: 'Laughter and Joy Together', category: 'Moments' },
+            { src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=1200', caption: 'Editorial Garden Session', category: 'Prewedding' },
+            { src: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&q=80&w=1200', caption: 'Jalan Warung Kopi SMA', category: 'Nostalgia 90s' },
+            { src: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=1200', caption: 'Ring Exchange Preview', category: 'Moments' },
+            { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=1200', caption: 'Dago Sunset Walk', category: 'Prewedding' },
+            { src: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=1200', caption: 'Vintage Polaroid Memory', category: 'Nostalgia 90s' },
+            { src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=1200', caption: 'Whisper of Promise', category: 'Moments' },
+            { src: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200', caption: 'Final Prewedding Editorial', category: 'Prewedding' }
+        ];
+
+        let currentLightboxIndex = 0;
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0', 'scale-95');
+                modal.classList.add('opacity-100', 'scale-100');
+            }, 10);
+        }
+
+        function updateLightboxContent() {
+            const data = galleryData[currentLightboxIndex];
+            const img = document.getElementById('lightboxImg');
+            img.style.opacity = '0.4';
+            img.src = data.src;
+            img.onload = () => { img.style.opacity = '1'; };
+            document.getElementById('lightboxCaption').textContent = data.caption;
+            document.getElementById('lightboxCategory').textContent = data.category;
+            document.getElementById('lightboxCounter').textContent = `${currentLightboxIndex + 1} / ${galleryData.length}`;
+        }
+
+        function navigateLightbox(direction) {
+            currentLightboxIndex = (currentLightboxIndex + direction + galleryData.length) % galleryData.length;
+            updateLightboxContent();
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('opacity-100', 'scale-100');
+            modal.classList.add('opacity-0', 'scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+
+        // Scroll Progress Bar
+        function updateScrollProgress() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scrollProgress").style.width = scrolled + "%";
+        }
+
+        // IntersectionObserver Reveal Animation
+        function initScrollObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale').forEach(el => observer.observe(el));
+        }
+
+        // Ambient Canvas Light Particles
+        function initAmbientCanvas() {
+            const canvas = document.getElementById('ambientCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (let i = 0; i < 25; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 0.5,
+                    alpha: Math.random() * 0.5 + 0.2,
+                    speed: Math.random() * 0.4 + 0.1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y -= p.speed;
+                    if (p.y < 0) p.y = canvas.height;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(197, 160, 89, ${p.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // 3D Tilt Card Effect
+        function init3DTilt() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    card.style.transform = `perspective(1000px) rotateX(${-y / 25}deg) rotateY(${x / 25}deg)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+                });
+            });
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        // Initialize Gallery Carousel with Multiple Rows
+        function initGalleryCarousel() {
+            const carousel = document.getElementById('galleryCarousel');
+            if (!carousel) return;
+
+            // Create 3 rows with different photos
+            const row1Photos = [0, 1, 2, 3, 4]; // First row - 5 photos
+            const row2Photos = [5, 6, 7]; // Second row - 3 photos  
+            const row3Photos = [8, 9, 0, 1]; // Third row - 4 photos
+            
+            const rows = [row1Photos, row2Photos, row3Photos];
+            
+            rows.forEach((rowPhotos, rowIndex) => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'gallery-carousel-row';
+                
+                // Duplicate photos for seamless loop
+                const duplicatedPhotos = [...rowPhotos, ...rowPhotos];
+                
+                duplicatedPhotos.forEach((photoIndex) => {
+                    const photo = galleryData[photoIndex];
+                    const photoDiv = document.createElement('div');
+                    photoDiv.className = 'gallery-carousel-item overflow-hidden rounded-sm border border-accent/30 relative group shadow-md cursor-pointer';
+                    photoDiv.onclick = () => openLightbox(photoIndex);
+                    
+                    photoDiv.innerHTML = `
+                        <img src="${photo.src.replace('w=1200', 'w=400')}" 
+                             alt="${photo.caption}" 
+                             class="w-full h-full object-cover filter contrast-[105%] transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-3 text-cream">
+                            <span class="text-[9px] font-editorial uppercase text-accent tracking-widest font-semibold">${photo.category}</span>
+                            <span class="text-xs font-serif italic">${photo.caption}</span>
+                        </div>
+                        <div class="absolute top-2 right-2 w-6 h-6 rounded-full glass-dark border border-accent/40 text-cream flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                            <i class="fas fa-expand text-[10px]"></i>
+                        </div>
+                    `;
+                    
+                    rowDiv.appendChild(photoDiv);
+                });
+                
+                carousel.appendChild(rowDiv);
+            });
+        }
+    </script>
+</body>
+</html>
