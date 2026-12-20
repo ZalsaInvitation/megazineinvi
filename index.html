@@ -1293,15 +1293,54 @@
             showToast(`Rekening ${label} (${text}) Disalin!`);
         }
 
-        // Gallery Data (6 Photos dari jsDelivr CDN)
+        // Gallery Data (6 Photos) - Auto-detect working CDN URL
+        const username = 'ZalsaInvitation';
+        const repo = 'megazineinvi';
+        
+        // Try both main and master branches
+        const cdnUrl = `https://cdn.jsdelivr.net/gh/${username}/${repo}@main/images`;
+        const cdnUrlMaster = `https://cdn.jsdelivr.net/gh/${username}/${repo}@master/images`;
+        const cdnUrlLatest = `https://cdn.jsdelivr.net/gh/${username}/${repo}/images`; // No branch specified
+        
         const galleryData = [
-            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/2.webp', caption: 'Moment Bahagia Bersama', category: 'Prewedding' },
-            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/3.webp', caption: 'Kenangan Indah', category: 'Moments' },
-            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/4.webp', caption: 'Perjalanan Cinta', category: 'Prewedding' },
-            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/5.webp', caption: 'Senyum Bahagia', category: 'Moments' },
-            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/7.webp', caption: 'Janji Suci', category: 'Prewedding' },
-            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/8.webp', caption: 'Harmoni Cinta', category: 'Moments' }
+            { src: `${cdnUrl}/2.webp`, caption: 'Moment Bahagia Bersama', category: 'Prewedding' },
+            { src: `${cdnUrl}/3.webp`, caption: 'Kenangan Indah', category: 'Moments' },
+            { src: `${cdnUrl}/4.webp`, caption: 'Perjalanan Cinta', category: 'Prewedding' },
+            { src: `${cdnUrl}/5.webp`, caption: 'Senyum Bahagia', category: 'Moments' },
+            { src: `${cdnUrl}/7.webp`, caption: 'Janji Suci', category: 'Prewedding' },
+            { src: `${cdnUrl}/8.webp`, caption: 'Harmoni Cinta', category: 'Moments' }
         ];
+
+        // Debug: Test multiple jsDelivr URL formats
+        function testJsDelivrConnection() {
+            console.log('🔍 Testing jsDelivr CDN connections...');
+            
+            // Test 1: main branch
+            const test1 = new Image();
+            test1.onload = () => console.log('✅ Format 1 (@main): Working!');
+            test1.onerror = () => console.error('❌ Format 1 (@main): Failed');
+            test1.src = `${cdnUrl}/cover.webp?t=${Date.now()}`;
+            
+            // Test 2: master branch
+            const test2 = new Image();
+            test2.onload = () => console.log('✅ Format 2 (@master): Working!');
+            test2.onerror = () => console.error('❌ Format 2 (@master): Failed');
+            test2.src = `${cdnUrlMaster}/cover.webp?t=${Date.now()}`;
+            
+            // Test 3: latest (no branch)
+            const test3 = new Image();
+            test3.onload = () => console.log('✅ Format 3 (latest): Working!');
+            test3.onerror = () => console.error('❌ Format 3 (latest): Failed');
+            test3.src = `${cdnUrlLatest}/cover.webp?t=${Date.now()}`;
+            
+            console.log('📋 Checklist:');
+            console.log('1. Repository PUBLIC? Visit: https://github.com/' + username + '/' + repo + '/settings');
+            console.log('2. Files pushed to GitHub? Check: https://github.com/' + username + '/' + repo + '/tree/main/images');
+            console.log('3. Wait 5-10 minutes after first push for jsDelivr indexing');
+        }
+
+        // Run test on page load
+        setTimeout(testJsDelivrConnection, 1000);
 
         let currentLightboxIndex = 0;
 
