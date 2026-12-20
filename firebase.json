@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "zalsainvitation-megazine",
     "public": ".",
     "ignore": [
       "firebase.json",
