@@ -7,7 +7,9 @@
       "**/.*",
       "**/node_modules/**",
       "FIREBASE_SETUP.md",
-      "*.md"
+      "*.md",
+      "images/**",
+      "audio/**"
     ],
     "headers": [
       {
