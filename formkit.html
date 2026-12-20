@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormKit - Generate Link Undangan | Dilan & Milea</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FDFBF7',
+                        cardBg: '#F4EFE6',
+                        charcoal: '#1A1A1A',
+                        accent: '#C5A059',
+                        accentDark: '#8A6D33',
+                        vintageRed: '#9E3B33',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        editorial: ['Cinzel', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Firebase SDK v9+ (Modular) -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, onValue, query, orderByChild } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCWrpFICeJM9RZyB9IV8fi8KTVlkT3rHaE",
+            authDomain: "megazineinvi.firebaseapp.com",
+            databaseURL: "https://megazineinvi-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "megazineinvi",
+            storageBucket: "megazineinvi.firebasestorage.app",
+            messagingSenderId: "271123289174",
+            appId: "1:271123289174:web:80820267e8120e736897f7"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Export untuk digunakan di script lain
+        window.firebaseDB = database;
+        window.firebaseRef = ref;
+        window.firebaseOnValue = onValue;
+        window.firebaseQuery = query;
+        window.firebaseOrderByChild = orderByChild;
+
+        console.log('✅ Firebase initialized successfully for FormKit!');
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F6F0;
+            color: #2B2625;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .bg-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        .glass-card {
+            background: rgba(253, 251, 247, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .shine-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine-effect::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(60deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: rotate(25deg);
+            transition: all 0.75s ease;
+        }
+
+        .shine-effect:hover::after {
+            left: 120%;
+        }
+
+        .gold-shimmer {
+            background: linear-gradient(135deg, #8A6D33 0%, #C5A059 50%, #F5E6C8 75%, #C5A059 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        #toast {
+            visibility: hidden;
+            min-width: 260px;
+            transform: translateX(-50%) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-grain relative min-h-screen text-charcoal">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 glass-card px-6 py-3 rounded-full shadow-2xl z-50 border border-accent/30">
+        <div class="flex items-center space-x-2">
+            <i class="fas fa-check-circle text-accent"></i>
+            <span class="text-xs font-medium text-charcoal" id="toastMessage">Berhasil!</span>
+        </div>
+    </div>
+
+    <!-- Success Popup Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 bg-charcoal/90 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-cream rounded-sm max-w-md w-full p-6 shadow-2xl border-2 border-accent/40 transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <!-- Success Icon -->
+            <div class="text-center mb-4">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/20 mb-3">
+                    <i class="fas fa-check-circle text-accent text-4xl"></i>
+                </div>
+                <h3 class="font-serif-title text-2xl text-charcoal font-bold">Link Berhasil Dibuat!</h3>
+                <p class="text-xs text-charcoal/70 mt-2">Kepada: <span id="modalGuestName" class="font-bold text-accent"></span></p>
+            </div>
+
+            <!-- Link Display -->
+            <div class="bg-cardBg p-4 rounded border border-accent/30 mb-4">
+                <label class="block text-[10px] font-editorial uppercase tracking-wider text-charcoal/60 mb-2">
+                    <i class="fas fa-link text-accent mr-1"></i> Link Undangan:
+                </label>
+                <div class="flex items-center space-x-2">
+                    <input 
+                        type="text" 
+                        id="modalLink" 
+                        readonly 
+                        class="flex-1 px-3 py-2 bg-white border border-accent/30 rounded text-xs text-charcoal font-mono select-all"
+                        value="">
+                    <button 
+                        onclick="copyLinkFromModal()" 
+                        class="px-3 py-2 bg-accent text-cream text-xs font-bold rounded hover:bg-accentDark transition cursor-pointer active:scale-95"
+                        title="Copy">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2">
+                <button 
+                    onclick="shareViaWhatsAppFromModal()" 
+                    class="w-full py-3 bg-green-600 text-white text-xs font-editorial uppercase tracking-[0.2em] rounded hover:bg-green-700 transition shadow-lg flex items-center justify-center space-x-2 cursor-pointer active:scale-95">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>Bagikan via WhatsApp</span>
+                </button>
+
+                <button 
+                    onclick="copyLinkFromModal()" 
+                    class="w-full py-2.5 bg-cream text-charcoal border-2 border-accent/30 text-xs font-editorial uppercase tracking-[0.2em] rounded hover:bg-accent hover:text-cream transition flex items-center justify-center space-x-2 cursor-pointer active:scale-95">
+                    <i class="fas fa-copy"></i>
+                    <span>Copy Link</span>
+                </button>
+
+                <button 
+                    onclick="closeModal()" 
+                    class="w-full py-2.5 bg-charcoal text-cream text-xs font-editorial uppercase tracking-[0.2em] rounded hover:bg-accent transition flex items-center justify-center space-x-2 cursor-pointer active:scale-95">
+                    <i class="fas fa-times-circle"></i>
+                    <span>Tutup & Buat Link Baru</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="max-w-md mx-auto min-h-screen bg-cream shadow-2xl relative border-x border-accent/20">
+        
+        <!-- Header Section -->
+        <section class="relative p-6 border-b border-accent/30 bg-charcoal text-cream">
+            <div class="text-center">
+                <span class="font-editorial text-[10px] tracking-[0.3em] text-accent uppercase block mb-2">Wedding Invitation Link Generator</span>
+                <h1 class="font-serif-title text-3xl font-bold mb-1">
+                    <span class="gold-shimmer">FormKit</span>
+                </h1>
+                <p class="text-xs text-cream/80 mt-2">Generate link undangan personal untuk tamu Anda</p>
+            </div>
+
+            <!-- Couple Names -->
+            <div class="mt-4 text-center border-t border-cream/20 pt-4">
+                <p class="font-serif-title text-sm text-cream/90">The Wedding of</p>
+                <h2 class="font-serif-title text-xl text-accent font-bold mt-1">Dilan & Milea</h2>
+                <p class="text-[10px] text-cream/70 uppercase tracking-wider mt-1">Sabtu, 12 September 2027</p>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section class="p-6 space-y-6 fade-in">
+            
+            <!-- Form Card -->
+            <div class="bg-cardBg rounded-sm p-6 border border-accent/30 shadow-lg shine-effect">
+                <div class="text-center mb-6">
+                    <i class="fas fa-link text-accent text-3xl mb-2"></i>
+                    <h3 class="font-serif-title text-xl text-charcoal font-bold">Buat Link Undangan</h3>
+                    <p class="text-xs text-charcoal/70 mt-1">Masukkan nama tamu untuk generate link personal</p>
+                </div>
+
+                <form id="linkGeneratorForm" class="space-y-4">
+                    <div>
+                        <label class="block text-[11px] font-editorial uppercase tracking-wider text-charcoal mb-2">
+                            <i class="fas fa-user text-accent mr-1"></i> Nama Tamu
+                        </label>
+                        <input 
+                            type="text" 
+                            id="guestName" 
+                            required 
+                            placeholder="Contoh: Budi Santoso atau Keluarga Budi"
+                            class="w-full px-4 py-3 bg-cream border-2 border-accent/30 rounded text-sm text-charcoal focus:outline-none focus:border-accent transition placeholder:text-charcoal/40"
+                            autocomplete="off">
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        class="w-full py-3.5 bg-charcoal text-cream text-xs font-editorial uppercase tracking-[0.2em] rounded hover:bg-accent transition duration-300 shadow-lg flex items-center justify-center space-x-2 active:scale-95 cursor-pointer">
+                        <i class="fas fa-magic"></i>
+                        <span>Generate Link Undangan</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- History List Card -->
+            <div id="historyCard" class="bg-cardBg rounded-sm p-6 border border-accent/30 shadow-lg hidden">
+                <div class="flex items-center justify-between mb-4 border-b border-accent/20 pb-3">
+                    <div>
+                        <h3 class="font-serif-title text-lg text-charcoal font-bold flex items-center">
+                            <i class="fas fa-list-ul text-accent mr-2"></i>
+                            Daftar Link Undangan
+                        </h3>
+                        <p class="text-xs text-charcoal/70 mt-1">
+                            <span id="historyCount">0</span> link telah dibuat
+                        </p>
+                    </div>
+                    <button 
+                        onclick="clearHistory()" 
+                        class="px-3 py-1.5 bg-red-600 text-white text-[10px] font-bold rounded hover:bg-red-700 transition cursor-pointer active:scale-95"
+                        title="Hapus Semua">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+
+                <!-- History Items List -->
+                <div id="historyList" class="space-y-2 max-h-96 overflow-y-auto">
+                    <!-- Items akan ditambahkan via JavaScript -->
+                </div>
+            </div>
+
+            <!-- RSVP Section -->
+            <div class="bg-cardBg rounded-sm p-6 border border-accent/30 shadow-lg">
+                <div class="text-center mb-6 border-b border-accent/20 pb-4">
+                    <i class="fas fa-envelope-open-text text-accent text-3xl mb-2"></i>
+                    <h3 class="font-serif-title text-xl text-charcoal font-bold">Data RSVP Tamu</h3>
+                    <p class="text-xs text-charcoal/70 mt-1">Daftar konfirmasi kehadiran dari tamu undangan</p>
+                </div>
+
+                <!-- RSVP Stats -->
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <div class="bg-green-100 border border-green-300 rounded p-3 text-center">
+                        <div class="text-2xl font-bold text-green-700" id="rsvpHadir">0</div>
+                        <div class="text-[10px] text-green-600 uppercase font-editorial tracking-wider">Hadir</div>
+                    </div>
+                    <div class="bg-yellow-100 border border-yellow-300 rounded p-3 text-center">
+                        <div class="text-2xl font-bold text-yellow-700" id="rsvpBelumPasti">0</div>
+                        <div class="text-[10px] text-yellow-600 uppercase font-editorial tracking-wider">Belum Pasti</div>
+                    </div>
+                    <div class="bg-red-100 border border-red-300 rounded p-3 text-center">
+                        <div class="text-2xl font-bold text-red-700" id="rsvpTidakHadir">0</div>
+                        <div class="text-[10px] text-red-600 uppercase font-editorial tracking-wider">Tidak Hadir</div>
+                    </div>
+                </div>
+
+                <!-- RSVP List -->
+                <div id="rsvpList" class="space-y-3 max-h-96 overflow-y-auto">
+                    <div class="text-center py-8">
+                        <div class="animate-pulse">
+                            <i class="fas fa-spinner fa-spin text-accent text-2xl"></i>
+                            <p class="text-xs text-charcoal/60 mt-2">Memuat data RSVP...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-8 bg-charcoal text-cream py-6 px-6 text-center border-t border-accent/40">
+            <p class="text-xs text-cream/70 mb-2">Wedding Invitation Management Tool</p>
+            <div class="w-16 h-[1px] bg-accent/40 mx-auto mb-4"></div>
+            <p class="font-editorial text-[10px] tracking-[0.2em] text-accent uppercase font-bold">
+                Dilan & Milea Wedding • 2027
+            </p>
+            <a href="index.html" class="inline-block mt-4 text-xs text-cream/80 hover:text-accent transition underline">
+                <i class="fas fa-home mr-1"></i> Kembali ke Halaman Utama
+            </a>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Base URL undangan (ganti dengan URL Firebase Hosting Anda)
+        const baseURL = 'https://megazineinvi.web.app';
+        let currentGuestName = '';
+        let currentLink = '';
+        let guestHistory = [];
+
+        // Load history from localStorage on page load
+        window.addEventListener('load', () => {
+            loadHistory();
+            loadRSVPFromFirebase();
+            document.getElementById('guestName').focus();
+        });
+
+        // Load history from localStorage
+        function loadHistory() {
+            const saved = localStorage.getItem('guestHistory');
+            if (saved) {
+                guestHistory = JSON.parse(saved);
+                updateHistoryDisplay();
+            }
+        }
+
+        // Save history to localStorage
+        function saveHistory() {
+            localStorage.setItem('guestHistory', JSON.stringify(guestHistory));
+        }
+
+        // Handle Form Submit
+        document.getElementById('linkGeneratorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const guestName = document.getElementById('guestName').value.trim();
+            
+            if (guestName === '') {
+                showToast('Mohon masukkan nama tamu!');
+                return;
+            }
+
+            // Generate link
+            currentGuestName = guestName;
+            currentLink = `${baseURL}?to=${encodeURIComponent(guestName)}`;
+            
+            // Add to history (avoid duplicates)
+            const existingIndex = guestHistory.findIndex(item => item.name.toLowerCase() === guestName.toLowerCase());
+            if (existingIndex === -1) {
+                guestHistory.unshift({
+                    name: guestName,
+                    link: currentLink,
+                    createdAt: new Date().toISOString()
+                });
+                saveHistory();
+                updateHistoryDisplay();
+            }
+            
+            // Show popup modal
+            showSuccessModal();
+            
+            // Reset form
+            document.getElementById('guestName').value = '';
+        });
+
+        // Show Success Modal
+        function showSuccessModal() {
+            document.getElementById('modalGuestName').textContent = currentGuestName;
+            document.getElementById('modalLink').value = currentLink;
+            
+            const modal = document.getElementById('successModal');
+            const content = document.getElementById('modalContent');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        // Close Modal
+        function closeModal() {
+            const modal = document.getElementById('successModal');
+            const content = document.getElementById('modalContent');
+            
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('guestName').focus();
+            }, 300);
+        }
+
+        // Copy Link from Modal
+        function copyLinkFromModal() {
+            navigator.clipboard.writeText(currentLink).then(() => {
+                showToast('Link berhasil disalin! ✅');
+            }).catch(() => {
+                const temp = document.createElement('textarea');
+                temp.value = currentLink;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast('Link berhasil disalin! ✅');
+            });
+        }
+
+        // Share via WhatsApp from Modal
+        function shareViaWhatsAppFromModal() {
+            const message = `✨ *Undangan Pernikahan* ✨\n\nKepada Yth.\n*${currentGuestName}*\n\nKami mengundang Anda untuk hadir di pernikahan kami:\n\n💑 *Dilan & Milea*\n📅 Sabtu, 12 September 2027\n📍 The Glass House, Bandung\n\nSilakan buka undangan digital Anda:\n${currentLink}\n\nTerima kasih! 🙏`;
+            
+            const whatsappURL = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+            
+            showToast('Membuka WhatsApp... 💬');
+        }
+
+        // Update History Display
+        function updateHistoryDisplay() {
+            const historyCard = document.getElementById('historyCard');
+            const historyList = document.getElementById('historyList');
+            const historyCount = document.getElementById('historyCount');
+            
+            if (guestHistory.length === 0) {
+                historyCard.classList.add('hidden');
+                return;
+            }
+            
+            historyCard.classList.remove('hidden');
+            historyCount.textContent = guestHistory.length;
+            
+            historyList.innerHTML = guestHistory.map((item, index) => `
+                <div class="bg-cream p-3 rounded border border-accent/20 flex items-center justify-between space-x-3 hover:bg-accent/10 transition group">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-serif-title text-sm text-charcoal font-bold truncate">${item.name}</p>
+                        <p class="text-[10px] text-charcoal/60 font-mono truncate mt-0.5">${item.link}</p>
+                        <p class="text-[9px] text-charcoal/40 mt-1">
+                            <i class="far fa-clock"></i> ${formatDate(item.createdAt)}
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-2 flex-shrink-0">
+                        <button 
+                            onclick="sendFromHistory(${index})" 
+                            class="px-3 py-2 bg-green-600 text-white text-xs font-bold rounded hover:bg-green-700 transition cursor-pointer active:scale-95 flex items-center space-x-1"
+                            title="Kirim via WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            <span class="hidden sm:inline">Kirim</span>
+                        </button>
+                        <button 
+                            onclick="copyFromHistory(${index})" 
+                            class="px-3 py-2 bg-accent text-cream text-xs font-bold rounded hover:bg-accentDark transition cursor-pointer active:scale-95"
+                            title="Copy Link">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button 
+                            onclick="deleteFromHistory(${index})" 
+                            class="px-2 py-2 bg-red-600 text-white text-xs font-bold rounded hover:bg-red-700 transition cursor-pointer active:scale-95"
+                            title="Hapus">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Send from History
+        function sendFromHistory(index) {
+            const item = guestHistory[index];
+            currentGuestName = item.name;
+            currentLink = item.link;
+            shareViaWhatsAppFromModal();
+        }
+
+        // Copy from History
+        function copyFromHistory(index) {
+            const item = guestHistory[index];
+            navigator.clipboard.writeText(item.link).then(() => {
+                showToast(`Link ${item.name} berhasil disalin! ✅`);
+            }).catch(() => {
+                const temp = document.createElement('textarea');
+                temp.value = item.link;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast(`Link ${item.name} berhasil disalin! ✅`);
+            });
+        }
+
+        // Delete from History
+        function deleteFromHistory(index) {
+            if (confirm(`Hapus link untuk "${guestHistory[index].name}"?`)) {
+                guestHistory.splice(index, 1);
+                saveHistory();
+                updateHistoryDisplay();
+                showToast('Link berhasil dihapus!');
+            }
+        }
+
+        // Clear All History
+        function clearHistory() {
+            if (confirm(`Hapus semua ${guestHistory.length} link yang tersimpan?`)) {
+                guestHistory = [];
+                saveHistory();
+                updateHistoryDisplay();
+                showToast('Semua link berhasil dihapus!');
+            }
+        }
+
+        // Load RSVP from Firebase (Realtime)
+        function loadRSVPFromFirebase() {
+            if (!window.firebaseDB) {
+                console.error('Firebase not initialized yet');
+                setTimeout(loadRSVPFromFirebase, 1000);
+                return;
+            }
+
+            const rsvpRef = window.firebaseRef(window.firebaseDB, 'rsvp');
+            const rsvpQuery = window.firebaseQuery(rsvpRef, window.firebaseOrderByChild('timestamp'));
+
+            window.firebaseOnValue(rsvpQuery, (snapshot) => {
+                const rsvpList = document.getElementById('rsvpList');
+                const data = snapshot.val();
+
+                if (!data) {
+                    rsvpList.innerHTML = `
+                        <div class="text-center py-8 bg-cream rounded border border-accent/20">
+                            <i class="fas fa-inbox text-accent/40 text-3xl mb-2"></i>
+                            <p class="text-xs text-charcoal/60">Belum ada RSVP dari tamu.</p>
+                        </div>
+                    `;
+                    updateRSVPStats({});
+                    return;
+                }
+
+                const rsvpArray = Object.entries(data).map(([key, value]) => ({
+                    id: key,
+                    ...value
+                })).reverse();
+
+                updateRSVPStats(data);
+
+                rsvpList.innerHTML = rsvpArray.map(rsvp => {
+                    const statusColors = {
+                        'Hadir': 'bg-green-100 border-green-300 text-green-700',
+                        'Belum Pasti': 'bg-yellow-100 border-yellow-300 text-yellow-700',
+                        'Tidak Hadir': 'bg-red-100 border-red-300 text-red-700'
+                    };
+                    const statusColor = statusColors[rsvp.status] || 'bg-gray-100 border-gray-300 text-gray-700';
+
+                    return `
+                        <div class="bg-cream p-4 rounded border border-accent/20 hover:bg-accent/5 transition">
+                            <div class="flex items-start justify-between mb-2">
+                                <div class="flex-1">
+                                    <h4 class="font-serif-title text-sm text-charcoal font-bold">${rsvp.name}</h4>
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <span class="px-2 py-0.5 ${statusColor} border rounded text-[10px] font-bold uppercase">
+                                            ${rsvp.status}
+                                        </span>
+                                        <span class="text-[10px] text-charcoal/60">
+                                            <i class="fas fa-users"></i> ${rsvp.guestCount} Tamu
+                                        </span>
+                                    </div>
+                                </div>
+                                <span class="text-[9px] text-charcoal/40">
+                                    <i class="far fa-clock"></i> ${formatTimestamp(rsvp.timestamp)}
+                                </span>
+                            </div>
+                            ${rsvp.message ? `
+                                <div class="mt-2 p-2 bg-white rounded border border-accent/10 text-xs text-charcoal/80 italic">
+                                    <i class="fas fa-quote-left text-accent/40 text-[8px] mr-1"></i>
+                                    ${rsvp.message}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            });
+        }
+
+        // Update RSVP Stats
+        function updateRSVPStats(data) {
+            let hadir = 0, belumPasti = 0, tidakHadir = 0;
+
+            Object.values(data).forEach(rsvp => {
+                if (rsvp.status === 'Hadir') hadir++;
+                else if (rsvp.status === 'Belum Pasti') belumPasti++;
+                else if (rsvp.status === 'Tidak Hadir') tidakHadir++;
+            });
+
+            document.getElementById('rsvpHadir').textContent = hadir;
+            document.getElementById('rsvpBelumPasti').textContent = belumPasti;
+            document.getElementById('rsvpTidakHadir').textContent = tidakHadir;
+        }
+
+        // Format Timestamp
+        function formatTimestamp(timestamp) {
+            if (!timestamp) return 'N/A';
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = Math.floor((now - date) / 1000);
+
+            if (diff < 60) return 'Baru saja';
+            if (diff < 3600) return `${Math.floor(diff / 60)} menit lalu`;
+            if (diff < 86400) return `${Math.floor(diff / 3600)} jam lalu`;
+            if (diff < 604800) return `${Math.floor(diff / 86400)} hari lalu`;
+
+            return date.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Format Date
+        function formatDate(isoString) {
+            const date = new Date(isoString);
+            const now = new Date();
+            const diff = Math.floor((now - date) / 1000);
+            
+            if (diff < 60) return 'Baru saja';
+            if (diff < 3600) return `${Math.floor(diff / 60)} menit lalu`;
+            if (diff < 86400) return `${Math.floor(diff / 3600)} jam lalu`;
+            if (diff < 604800) return `${Math.floor(diff / 86400)} hari lalu`;
+            
+            return date.toLocaleDateString('id-ID', { 
+                day: 'numeric', 
+                month: 'short', 
+                year: 'numeric'
+            });
+        }
+
+        // Show Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>

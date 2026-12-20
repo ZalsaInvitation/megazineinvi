@@ -845,6 +845,15 @@
                 <p class="text-xs text-cream/70 italic mb-6">Terima kasih atas doa restu & kehadiran Anda.</p>
                 <div class="w-16 h-[1px] bg-accent/40 mx-auto mb-8"></div>
 
+                <!-- ADMIN FORMKIT LINK -->
+                <div class="mb-6">
+                    <a href="formkit.html" 
+                       class="inline-flex items-center justify-center space-x-2 px-6 py-3 bg-accent/20 text-accent border-2 border-accent/40 text-xs font-editorial uppercase tracking-widest rounded hover:bg-accent hover:text-cream transition duration-300 shadow-md font-bold">
+                        <i class="fas fa-cog"></i>
+                        <span>FormKit - Generate Link Undangan</span>
+                    </a>
+                </div>
+
                 <!-- PROMOTIONAL VENDOR BOX -->
                 <div class="glass-dark rounded border border-accent/40 p-5 max-w-xs mx-auto text-center space-y-3 shadow-2xl">
                     <p class="font-editorial text-[10px] tracking-[0.2em] text-accent uppercase font-bold">Digital Invitation Created by ZalsaInvitation</p>
@@ -860,6 +869,7 @@
                         <span>Pesan via WhatsApp</span>
                     </a>
                 </div>
+            </footer>
     <!-- LIGHTBOX MODAL (ANIMATED FOR 10 PHOTOS) -->
     <div id="lightboxModal" class="fixed inset-0 z-50 bg-charcoal/95 backdrop-blur-md hidden flex flex-col items-center justify-center p-4 transition-all duration-300 opacity-0 scale-95">
         <button onclick="closeLightbox()" class="absolute top-6 right-6 text-cream hover:text-accent text-2xl transition cursor-pointer z-50">
@@ -960,7 +970,7 @@
                 clearInterval(autoScrollInterval);
             }
 
-            let scrollSpeed = 1; // pixels per interval
+            let scrollSpeed = 2; // pixels per interval (lebih cepat)
             let scrollDelay = 50; // milliseconds
             let isPaused = false;
             let userScrollTimeout = null;
