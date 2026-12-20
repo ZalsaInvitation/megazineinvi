@@ -364,6 +364,44 @@
         .gallery-carousel-container:hover .gallery-carousel-track {
             animation-play-state: paused;
         }
+
+        /* Music Toggle Button States */
+        #musicToggleBtn {
+            transition: all 0.3s ease;
+        }
+
+        #musicToggleBtn.music-playing {
+            background: rgba(197, 160, 89, 0.9) !important;
+            border-color: #C5A059 !important;
+        }
+
+        #musicToggleBtn.music-paused {
+            background: rgba(26, 26, 26, 0.88) !important;
+            border-color: rgba(197, 160, 89, 0.4) !important;
+        }
+
+        #musicToggleBtn:hover {
+            transform: scale(1.08);
+        }
+
+        #musicToggleBtn:active {
+            transform: scale(0.95);
+        }
+
+        /* Music icon animation */
+        .music-icon-playing {
+            animation: musicPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Smooth auto-scroll */
+        html {
+            scroll-behavior: smooth;
+        }
     </style>
 </head>
 <body class="bg-grain relative min-h-screen text-charcoal">
@@ -385,14 +423,15 @@
 
     <!-- Floating Navigation & Sound Dock -->
     <div id="floatingNav" class="fixed top-4 right-4 z-50 flex items-center space-x-2 transition-all duration-500 opacity-0 pointer-events-none">
-        <button id="musicToggleBtn" onclick="toggleMusic()" class="px-3.5 py-2 rounded-full glass-dark text-cream shadow-xl flex items-center space-x-2 border border-accent/40 hover:bg-accent transition transform hover:scale-105 active:scale-95 cursor-pointer" title="Toggle Sound">
+        <button id="musicToggleBtn" onclick="toggleMusic()" class="px-3.5 py-2 rounded-full music-paused text-cream shadow-xl flex items-center space-x-2 border transition transform cursor-pointer" title="Toggle Music">
+            <i id="musicIcon" class="fas fa-music text-accent"></i>
             <div id="eqVisualizer" class="flex items-center space-x-0.5 h-4 paused">
                 <div class="eq-bar"></div>
                 <div class="eq-bar"></div>
                 <div class="eq-bar"></div>
                 <div class="eq-bar"></div>
             </div>
-            <span id="musicLabel" class="text-[10px] font-editorial uppercase tracking-widest text-accent font-bold">Sound</span>
+            <span id="musicLabel" class="text-[10px] font-editorial uppercase tracking-widest text-cream font-bold">Sound</span>
         </button>
     </div>
 
@@ -412,7 +451,7 @@
             <!-- Cover Image Frame with 3D Tilt -->
             <div class="relative group tilt-card shine-effect rounded-sm mb-2" style="height: 58vh; min-height: 300px;">
                 <div class="w-full h-full rounded-sm overflow-hidden shadow-2xl relative border border-accent/30">
-                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=1000" 
+                    <img src="https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/cover.webp" 
                          alt="Dilan & Milea" 
                          class="w-full h-full object-cover object-center filter sepia-[12%] contrast-[105%] transition duration-700 group-hover:scale-105"
                          onerror="this.src='https://placehold.co/600x800/E8E2D5/2B2625?text=Dilan+%26+Milea'">
@@ -465,8 +504,9 @@
 
                         <!-- Secondary Prewedding Portrait -->
                         <div class="aspect-[16/9] rounded overflow-hidden mb-6 border border-cream/20 shadow-inner">
-                            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800" 
+                            <img src="https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/countdown.webp" 
                                  alt="Save The Date Portrait" 
+                                 loading="lazy"
                                  class="w-full h-full object-cover filter contrast-[105%]">
                         </div>
                         
@@ -527,8 +567,9 @@
                     </div>
 
                     <div class="aspect-[4/5] rounded-sm overflow-hidden mb-5 border-2 border-cream shadow-md relative group">
-                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=800" 
+                        <img src="https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/pria.webp" 
                              alt="Dilan Ramadhan" 
+                             loading="lazy"
                              class="w-full h-full object-cover filter contrast-[105%] group-hover:scale-105 transition duration-500"
                              onerror="this.src='https://placehold.co/400x500/E8E2D5/2B2625?text=Dilan+Ramadhan'">
                     </div>
@@ -573,8 +614,9 @@
                     </div>
 
                     <div class="aspect-[4/5] rounded-sm overflow-hidden mb-5 border-2 border-cream shadow-md relative group">
-                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=800" 
+                        <img src="https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/wanita.webp" 
                              alt="Milea Adnan Hussain" 
+                             loading="lazy"
                              class="w-full h-full object-cover filter contrast-[105%] group-hover:scale-105 transition duration-500"
                              onerror="this.src='https://placehold.co/400x500/E8E2D5/2B2625?text=Milea+Adnan'">
                     </div>
@@ -682,7 +724,7 @@
             <section class="px-2 reveal-scale">
                 <div class="bg-cardBg p-6 rounded-sm border border-accent/30 shadow-md relative overflow-hidden">
                     <div class="text-center mb-6">
-                        <span class="font-editorial text-[10px] tracking-[0.2em] text-accent uppercase font-bold block mb-1">Editorial Portfolio • 10 Moments</span>
+                        <span class="font-editorial text-[10px] tracking-[0.2em] text-accent uppercase font-bold block mb-1">Editorial Portfolio • 6 Moments</span>
                         <h2 class="font-serif-title text-2xl text-charcoal">Galeri Foto</h2>
                         <div class="w-12 h-[1px] bg-accent mx-auto mt-2"></div>
                         <p class="text-[10px] text-charcoal/60 mt-2 italic">Hover untuk berhenti • Klik foto untuk memperbesar</p>
@@ -889,7 +931,7 @@
             }, 1000); // Delay 1 detik untuk memastikan Firebase sudah siap
         });
 
-        // Open Invitation
+        // Open Invitation with Auto-scroll
         function openInvitation() {
             // Scroll to top first
             window.scrollTo({ top: 0, behavior: 'instant' });
@@ -902,6 +944,9 @@
                 const mainContent = document.getElementById('mainContent');
                 mainContent.classList.remove('hidden');
                 floatingNav.classList.remove('opacity-0', 'pointer-events-none');
+                
+                // Start auto-scroll after content shown
+                startAutoScroll();
             }, 200);
             
             // Play music automatically
@@ -913,14 +958,111 @@
             }, 700);
         }
 
-        // Toggle Audio BGM
+        // Auto-scroll function (user can override)
+        let autoScrollInterval = null;
+        function startAutoScroll() {
+            // Clear any existing auto-scroll
+            if (autoScrollInterval) {
+                clearInterval(autoScrollInterval);
+            }
+
+            let scrollSpeed = 1; // pixels per interval
+            let scrollDelay = 50; // milliseconds
+            let isPaused = false;
+            let userScrollTimeout = null;
+
+            // Start auto-scroll
+            autoScrollInterval = setInterval(() => {
+                if (!isPaused) {
+                    window.scrollBy({
+                        top: scrollSpeed,
+                        behavior: 'instant'
+                    });
+
+                    // Stop at bottom
+                    if ((window.innerHeight + window.pageYOffset) >= document.body.offsetHeight - 100) {
+                        clearInterval(autoScrollInterval);
+                    }
+                }
+            }, scrollDelay);
+
+            // Pause auto-scroll when user manually scrolls
+            let lastScrollTop = window.pageYOffset;
+            window.addEventListener('scroll', function handleUserScroll() {
+                const currentScrollTop = window.pageYOffset;
+                
+                // Detect user manual scroll (not auto-scroll)
+                if (Math.abs(currentScrollTop - lastScrollTop) > scrollSpeed * 2) {
+                    isPaused = true;
+                    
+                    // Clear existing timeout
+                    if (userScrollTimeout) {
+                        clearTimeout(userScrollTimeout);
+                    }
+                    
+                    // Resume auto-scroll after 3 seconds of no user interaction
+                    userScrollTimeout = setTimeout(() => {
+                        isPaused = false;
+                    }, 3000);
+                }
+                
+                lastScrollTop = currentScrollTop;
+            });
+
+            // Pause on mouse wheel
+            window.addEventListener('wheel', () => {
+                isPaused = true;
+                if (userScrollTimeout) clearTimeout(userScrollTimeout);
+                userScrollTimeout = setTimeout(() => { isPaused = false; }, 3000);
+            }, { passive: true });
+
+            // Pause on touch
+            window.addEventListener('touchstart', () => {
+                isPaused = true;
+            }, { passive: true });
+
+            window.addEventListener('touchend', () => {
+                if (userScrollTimeout) clearTimeout(userScrollTimeout);
+                userScrollTimeout = setTimeout(() => { isPaused = false; }, 3000);
+            }, { passive: true });
+        }
+
+        // Toggle Audio BGM with better visual feedback
         function toggleMusic() {
+            const btn = document.getElementById('musicToggleBtn');
+            const icon = document.getElementById('musicIcon');
+            const label = document.getElementById('musicLabel');
+            
             if (isPlaying) {
+                // Pause music
                 bgMusic.pause();
                 isPlaying = false;
                 eqVisualizer.classList.add('paused');
+                
+                // Update button style
+                btn.classList.remove('music-playing');
+                btn.classList.add('music-paused');
+                
+                // Update icon
+                icon.className = 'fas fa-volume-mute text-accent';
+                icon.classList.remove('music-icon-playing');
+                
+                // Update label
+                label.textContent = 'Paused';
             } else {
+                // Play music
                 playAudio();
+                
+                // Update button style
+                btn.classList.remove('music-paused');
+                btn.classList.add('music-playing');
+                
+                // Update icon
+                icon.className = 'fas fa-music text-cream';
+                icon.classList.add('music-icon-playing');
+                
+                // Update label
+                label.textContent = 'Playing';
             }
         }
 
@@ -935,21 +1077,37 @@
                 return;
             }
             
+            const btn = document.getElementById('musicToggleBtn');
+            const icon = document.getElementById('musicIcon');
+            const label = document.getElementById('musicLabel');
+            
             bgMusic.play().then(() => {
                 isPlaying = true;
                 eqVisualizer.classList.remove('paused');
                 console.log('✅ Audio playing successfully!');
+                
+                // Update button state to playing
+                btn.classList.remove('music-paused');
+                btn.classList.add('music-playing');
+                icon.className = 'fas fa-music text-cream music-icon-playing';
+                label.textContent = 'Playing';
             }).catch(err => {
                 console.error("❌ Audio autoplay prevented:", err);
                 showToast('Klik tombol Sound untuk memutar musik 🎵');
                 
+                // Keep button in paused state
+                btn.classList.remove('music-playing');
+                btn.classList.add('music-paused');
+                icon.className = 'fas fa-volume-mute text-accent';
+                label.textContent = 'Paused';
+                
                 // Fallback: Show notification to user
                 setTimeout(() => {
                     if (!isPlaying) {
-                        const soundBtn = document.getElementById('musicToggleBtn');
-                        if (soundBtn) {
-                            soundBtn.classList.add('animate-pulse');
-                        }
+                        btn.classList.add('animate-pulse');
+                        setTimeout(() => {
+                            btn.classList.remove('animate-pulse');
+                        }, 3000);
                     }
                 }, 1000);
             });
@@ -1138,18 +1296,14 @@
             showToast(`Rekening ${label} (${text}) Disalin!`);
         }
 
-        // Gallery Data (10 Photos) & Smooth Animations
+        // Gallery Data (6 Photos dari jsDelivr CDN)
         const galleryData = [
-            { src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=1200', caption: 'Romantic Prewedding Portrait', category: 'Prewedding' },
-            { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200', caption: 'Motor Classic Nostalgia 1990', category: 'Nostalgia 90s' },
-            { src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=1200', caption: 'Laughter and Joy Together', category: 'Moments' },
-            { src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&q=80&w=1200', caption: 'Editorial Garden Session', category: 'Prewedding' },
-            { src: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&q=80&w=1200', caption: 'Jalan Warung Kopi SMA', category: 'Nostalgia 90s' },
-            { src: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80&w=1200', caption: 'Ring Exchange Preview', category: 'Moments' },
-            { src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=1200', caption: 'Dago Sunset Walk', category: 'Prewedding' },
-            { src: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=1200', caption: 'Vintage Polaroid Memory', category: 'Nostalgia 90s' },
-            { src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=1200', caption: 'Whisper of Promise', category: 'Moments' },
-            { src: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200', caption: 'Final Prewedding Editorial', category: 'Prewedding' }
+            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/2.webp', caption: 'Moment Bahagia Bersama', category: 'Prewedding' },
+            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/3.webp', caption: 'Kenangan Indah', category: 'Moments' },
+            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/4.webp', caption: 'Perjalanan Cinta', category: 'Prewedding' },
+            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/5.webp', caption: 'Senyum Bahagia', category: 'Moments' },
+            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/7.webp', caption: 'Janji Suci', category: 'Prewedding' },
+            { src: 'https://cdn.jsdelivr.net/gh/ZalsaInvitation/megazineinvi@main/images/8.webp', caption: 'Harmoni Cinta', category: 'Moments' }
         ];
 
         let currentLightboxIndex = 0;
@@ -1278,24 +1432,23 @@
             return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
         }
 
-        // Initialize Gallery Carousel with Multiple Rows
+        // Initialize Gallery Carousel with Multiple Rows (6 Photos) + Lazy Loading
         function initGalleryCarousel() {
             const carousel = document.getElementById('galleryCarousel');
             if (!carousel) return;
 
-            // Create 3 rows with different photos
-            const row1Photos = [0, 1, 2, 3, 4]; // First row - 5 photos
-            const row2Photos = [5, 6, 7]; // Second row - 3 photos  
-            const row3Photos = [8, 9, 0, 1]; // Third row - 4 photos
+            // Create 2 rows with 6 photos (3 photos each row)
+            const row1Photos = [0, 1, 2]; // First row - 3 photos
+            const row2Photos = [3, 4, 5]; // Second row - 3 photos
             
-            const rows = [row1Photos, row2Photos, row3Photos];
+            const rows = [row1Photos, row2Photos];
             
             rows.forEach((rowPhotos, rowIndex) => {
                 const rowDiv = document.createElement('div');
                 rowDiv.className = 'gallery-carousel-row';
                 
                 // Duplicate photos for seamless loop
-                const duplicatedPhotos = [...rowPhotos, ...rowPhotos];
+                const duplicatedPhotos = [...rowPhotos, ...rowPhotos, ...rowPhotos]; // 3x untuk smooth loop
                 
                 duplicatedPhotos.forEach((photoIndex) => {
                     const photo = galleryData[photoIndex];
@@ -1304,8 +1457,9 @@
                     photoDiv.onclick = () => openLightbox(photoIndex);
                     
                     photoDiv.innerHTML = `
-                        <img src="${photo.src.replace('w=1200', 'w=400')}" 
-                             alt="${photo.caption}" 
+                        <img src="${photo.src}" 
+                             alt="${photo.caption}"
+                             loading="lazy"
                              class="w-full h-full object-cover filter contrast-[105%] transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-3 text-cream">
                             <span class="text-[9px] font-editorial uppercase text-accent tracking-widest font-semibold">${photo.category}</span>
